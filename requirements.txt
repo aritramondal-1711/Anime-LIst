@@ -1,0 +1,6 @@
+asgiref==3.10.0
+cx_Oracle==8.3.0
+Django==5.2.8
+mysqlclient==2.2.7
+psycopg2-binary==2.9.11
+sqlparse==0.5.3

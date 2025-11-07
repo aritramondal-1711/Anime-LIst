@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimePage</title>
+    <link rel="stylesheet" href="{% static 'animepage/style.css' %}">
+</head>
+<body>
+    <header>Must Watch Anime List</header>
+    <section id="main">
+        <div id="add">
+            <button id="showhide" onclick=ShowHide()>❌ Hide Add Form ❌"</button>
+            <form action="/add_anime/" method="post" id="addform">
+                {% csrf_token %}
+                <label for="name" class="label">Name of the Anime*</label>
+                <input type="text" class="input" name="name" required><br><br>
+                <label for="poster" class="label">Poster URL of the Anime*</label>
+                <input type="text" class="input" name="poster" required><br><br>
+                <label for="url" class="label">URL of the Anime*</label>
+                <input type="text" class="input" name="url" required><br><br>
+                <button type="submit" id="submit">Add Anime</button>
+            </form>
+            
+        </div>
+        <div id="alldata">
+        {% for anime in animes %}
+            <div class="card">
+                <img src="{{ anime.poster }}" alt="" class="anime_img">
+                <h1 class="anime_name"><a href="{{ anime.url }}" target="_blank" rel="noopener noreferrer" id="an">{{ anime.name }}</a></h1>
+            </div>
+        {% endfor %}
+        </div>
+    </section>
+    <footer>@Aritra </footer>
+</body>
+    <script src="{% static 'animepage/script.js' %}"></script>
+</html>
